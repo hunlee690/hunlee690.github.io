@@ -8,6 +8,14 @@ param(
 $ErrorActionPreference = 'Stop'
 $siteRoot = [System.IO.Path]::GetFullPath($PSScriptRoot)
 $sourceRoot = [System.IO.Path]::GetFullPath($UnityWebBuild)
+$stampPath = Join-Path $sourceRoot 'neoto-build.json'
+if (-not (Test-Path -LiteralPath $stampPath)) { throw 'Rebuild WebGL with the online/update integration to generate neoto-build.json.' }
+$webStamp = Get-Content -LiteralPath $stampPath -Raw | ConvertFrom-Json
+if ($webStamp.build -lt 1) { throw 'Invalid WebGL build number.' }
+$releasePath = Join-Path $siteRoot 'releases\latest.json'
+$release = Get-Content -LiteralPath $releasePath -Raw | ConvertFrom-Json
+if ($release.PSObject.Properties['web'] -and $webStamp.build -le $release.web.build) { throw 'Increase App Build before publishing a new WebGL release.' }
+if (-not (Test-Path -LiteralPath (Join-Path $env:LOCALAPPDATA 'NeotoPublisher\release-signing.key'))) { throw 'Release signing key is unavailable on this account.' }
 $sourceBuild = Join-Path $sourceRoot 'Build'
 $targetBuild = Join-Path $siteRoot 'Build'
 
@@ -60,3 +68,8 @@ if (-not [string]::IsNullOrWhiteSpace($NpcData)) {
 
 Write-Host 'Neoto game files updated.' -ForegroundColor Green
 Write-Host 'The website wrapper, policy pages and ad configuration were preserved.'
+if (-not $release.PSObject.Properties['web']) { $release | Add-Member NoteProperty web ([pscustomobject]@{build=[int]$webStamp.build}) }
+else { $release.web.build = [int]$webStamp.build }
+[IO.File]::WriteAllText($releasePath,($release | ConvertTo-Json -Depth 10),[Text.UTF8Encoding]::new($false))
+& (Join-Path $siteRoot 'Publish-NeotoReleaseManifest.ps1') -ReleaseDirectory (Join-Path $siteRoot 'releases')
+Write-Host 'Web build number and signed release manifest updated. Publish the website files together.'

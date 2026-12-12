@@ -1,0 +1,8 @@
+.download-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;margin-top:2rem}
+.download-card{padding:1.6rem;border:1px solid #254044;border-radius:16px;background:#0b1b1f}
+.download-card h3{margin-top:0;color:#d5fff9}
+.download-link{display:inline-block;padding:.85rem 1.2rem;border:1px solid #42e5d4;border-radius:999px;color:#70f9e7;text-decoration:none;font-weight:700}
+.download-link[aria-disabled="true"]{opacity:.55;cursor:default;border-color:#52676b;color:#b9c9cb}
+.download-link:not([aria-disabled]):hover,.download-link:not([aria-disabled]):focus-visible{background:#143a3b;outline:2px solid #a4fff4;outline-offset:3px}
+.download-version,.download-note{font-size:.85rem;color:#91aaae}
+@media(max-width:640px){.download-grid{grid-template-columns:1fr}}

@@ -86,11 +86,35 @@
     if (loadingScreen) loadingScreen.classList.remove("is-hidden");
     updateProgress(0);
 
+    // A real server response is required, even if a previous game build is cached.
+    let webBuild;
+    try {
+      const abort = new AbortController();
+      const timeout = window.setTimeout(() => abort.abort(), 8000);
+      let response;
+      try { response = await fetch(`releases/online.json?neoto=${Date.now()}`, { cache: "no-store", signal: abort.signal }); }
+      finally { window.clearTimeout(timeout); }
+      if (!response.ok) throw new Error("Connection unavailable");
+      const reply = await response.json();
+      if (reply.schemaVersion !== 1 || reply.service !== "neoto" || reply.online !== true) throw new Error("Invalid connection response");
+      webBuild = Number(reply.webBuild) || 1;
+    } catch (error) {
+      loadingStarted = false;
+      if (loadingScreen) loadingScreen.classList.add("is-hidden");
+      if (loadError) {
+        loadError.hidden = false;
+        const text = loadError.querySelector("p");
+        if (text) text.textContent = "Neoto needs an internet connection. Reconnect and try again.";
+      }
+      return;
+    }
+    const buildTag = `?neoto-build=${encodeURIComponent(webBuild)}`;
+
     const config = {
       arguments: [],
-      dataUrl: `${BUILD_ROOT}/${BUILD_NAME}.data.unityweb`,
-      frameworkUrl: `${BUILD_ROOT}/${BUILD_NAME}.framework.js.unityweb`,
-      codeUrl: `${BUILD_ROOT}/${BUILD_NAME}.wasm.unityweb`,
+      dataUrl: `${BUILD_ROOT}/${BUILD_NAME}.data.unityweb${buildTag}`,
+      frameworkUrl: `${BUILD_ROOT}/${BUILD_NAME}.framework.js.unityweb${buildTag}`,
+      codeUrl: `${BUILD_ROOT}/${BUILD_NAME}.wasm.unityweb${buildTag}`,
       streamingAssetsUrl: "StreamingAssets",
       companyName: "Neoto",
       productName: "Neoto",
@@ -98,6 +122,7 @@
       showBanner: showUnityBanner,
       autoSyncPersistentDataPath: true
     };
+    config.cacheControl = () => "no-store";
 
     config.devicePixelRatio = Math.min(
     window.devicePixelRatio || 1,
@@ -107,7 +132,7 @@
 config.matchWebGLToCanvasSize = true;
 
     try {
-      await loadScript(`${BUILD_ROOT}/${BUILD_NAME}.loader.js`);
+      await loadScript(`${BUILD_ROOT}/${BUILD_NAME}.loader.js${buildTag}`);
       if (typeof window.createUnityInstance !== "function") {
         throw new Error("Unity loader did not provide createUnityInstance.");
       }

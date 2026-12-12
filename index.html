@@ -13,10 +13,11 @@
     <title>Neoto — Play in your browser</title>
     <meta name="google-adsense-account" content="ca-pub-4018605337606497">
     <link rel="icon" href="TemplateData/favicon.ico">
-    <link rel="preload" href="Build/Neoto.loader.js" as="script">
     <link rel="stylesheet" href="site-assets/site.css">
+    <link rel="stylesheet" href="site-assets/downloads.css">
     <script src="site-assets/ads-config.js"></script>
-    <script src="site-assets/site.js" defer></script>
+    <script src="site-assets/site.js?v=delivery-1" defer></script>
+    <script src="site-assets/downloads.js" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -45,6 +46,7 @@
       </a>
       <nav aria-label="Main navigation">
         <a href="#play">Play</a>
+        <a href="#downloads">Get the app</a>
         <a href="#about">Story</a>
         <a href="#journey">Journey</a>
         <a href="#faq">FAQ</a>
@@ -83,6 +85,27 @@
           </aside>
         </div>
         <p class="game-note">The game starts loading immediately. For the best mobile experience, rotate your phone and use fullscreen.</p>
+      </section>
+
+      <section id="downloads" class="content-section" aria-labelledby="downloads-title">
+        <div class="section-kicker">EXPLORE TOGETHER</div>
+        <h2 id="downloads-title">Bring your friends into Neoto.</h2>
+        <p>Enjoy solo exploration in your browser, or get the app to share a world with friends. Create a private room, share its code and choose your character together.</p>
+        <div class="download-grid">
+          <article class="download-card">
+            <h3>Neoto for Windows</h3>
+            <p>Explore together on your PC.</p>
+            <a id="download-windows" class="download-link" aria-disabled="true">Windows download coming soon</a>
+            <p id="version-windows" class="download-version"></p>
+          </article>
+          <article class="download-card">
+            <h3>Neoto for Android</h3>
+            <p>Take your friends into the world on mobile.</p>
+            <a id="download-android" class="download-link" aria-disabled="true">Android download coming soon</a>
+            <p id="version-android" class="download-version"></p>
+          </article>
+        </div>
+        <p class="download-note">App downloads will appear here when each build is ready. Update notices appear inside the app while you use it.</p>
       </section>
 
       <section id="about" class="content-section intro-section">

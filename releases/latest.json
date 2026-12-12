@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "windows": {
+    "version": "0.1.0",
+    "build": 1,
+    "minimumMultiplayerBuild": 1,
+    "available": false,
+    "url": ""
+  },
+  "android": {
+    "version": "0.1.0",
+    "build": 1,
+    "minimumMultiplayerBuild": 1,
+    "available": false,
+    "url": ""
+  },
+  "web": {
+    "build": 1
+  }
+}
