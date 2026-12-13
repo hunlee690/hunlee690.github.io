@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 1,
-  "service": "neoto",
-  "online": true,
-  "webBuild": 1
+    "schemaVersion":  1,
+    "service":  "neoto",
+    "online":  true,
+    "webBuild":  4
 }
