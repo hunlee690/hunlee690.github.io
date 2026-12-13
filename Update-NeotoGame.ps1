@@ -23,17 +23,15 @@ if (-not (Test-Path -LiteralPath $sourceBuild -PathType Container)) {
     throw "Unity build folder was not found: $sourceBuild"
 }
 
-$requiredFiles = @(
-    'Neoto.loader.js',
-    'Neoto.data.unityweb',
-    'Neoto.framework.js.unityweb',
-    'Neoto.wasm.unityweb'
-)
+$loaders = @(Get-ChildItem -LiteralPath $sourceBuild -File -Filter '*.loader.js')
+if ($loaders.Count -ne 1) { throw 'Select a WebGL build with exactly one .loader.js file.' }
+$sourceName = $loaders[0].Name.Substring(0, $loaders[0].Name.Length - '.loader.js'.Length)
+$requiredSuffixes = @('.loader.js', '.data.unityweb', '.framework.js.unityweb', '.wasm.unityweb')
 
-foreach ($fileName in $requiredFiles) {
-    $sourceFile = Join-Path $sourceBuild $fileName
+foreach ($suffix in $requiredSuffixes) {
+    $sourceFile = Join-Path $sourceBuild ($sourceName + $suffix)
     if (-not (Test-Path -LiteralPath $sourceFile -PathType Leaf)) {
-        throw "Required build file is missing: $sourceFile. Keep the Unity product name set to Neoto."
+        throw "Required build file is missing: $sourceFile. Build WebGL with compression fallback enabled."
     }
 }
 
@@ -41,8 +39,9 @@ if (-not (Test-Path -LiteralPath $targetBuild -PathType Container)) {
     New-Item -ItemType Directory -Path $targetBuild | Out-Null
 }
 
-foreach ($fileName in $requiredFiles) {
-    Copy-Item -LiteralPath (Join-Path $sourceBuild $fileName) -Destination (Join-Path $targetBuild $fileName) -Force
+foreach ($suffix in $requiredSuffixes) {
+    # Unity can use the output-folder name as its bundle prefix. Keep the wrapper's canonical URLs.
+    Copy-Item -LiteralPath (Join-Path $sourceBuild ($sourceName + $suffix)) -Destination (Join-Path $targetBuild ('Neoto' + $suffix)) -Force
 }
 
 if ([string]::IsNullOrWhiteSpace($NpcData)) {
