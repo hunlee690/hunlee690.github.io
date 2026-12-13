@@ -2,27 +2,27 @@
     "schemaVersion":  1,
     "windows":  {
                     "version":  "0.1.0",
-                    "build":  4,
-                    "minimumMultiplayerBuild":  4,
+                    "build":  5,
+                    "minimumMultiplayerBuild":  5,
                     "available":  true,
-                    "url":  "https://github.com/hunlee690/hunlee690.github.io/releases/download/neoto-build-4/neoto-windows-4.zip",
-                    "sizeBytes":  57145414,
-                    "sha256":  "6cf336875fce40d7794e0f85783b608c08d47271d2b7b07d71c1eb24e03abb24",
+                    "url":  "https://github.com/hunlee690/hunlee690.github.io/releases/download/neoto-build-5/neoto-windows-5.zip",
+                    "sizeBytes":  57118478,
+                    "sha256":  "eaed37aaa692025cf26907ac7e6d5af5bc2986d513846a64b6994f127c50488e",
                     "packageType":  "zip",
                     "executable":  "Neoto.exe"
                 },
     "android":  {
                     "version":  "0.1.0",
-                    "build":  4,
-                    "minimumMultiplayerBuild":  4,
+                    "build":  5,
+                    "minimumMultiplayerBuild":  5,
                     "available":  true,
-                    "url":  "https://github.com/hunlee690/hunlee690.github.io/releases/download/neoto-build-4/neoto-android-4.apk",
-                    "sizeBytes":  86838315,
-                    "sha256":  "093451577dadd6f92b2529ce612b8d27716a704d177fd705d8c80b08e23358e3",
+                    "url":  "https://github.com/hunlee690/hunlee690.github.io/releases/download/neoto-build-5/neoto-android-5.apk",
+                    "sizeBytes":  87123970,
+                    "sha256":  "38b188dc8888ffe72a4727c722b44d32dc2e8e3b0ef85901fe8876526dcdddc4",
                     "packageType":  "apk",
                     "executable":  ""
                 },
     "web":  {
-                "build":  4
+                "build":  5
             }
 }
