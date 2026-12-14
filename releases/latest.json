@@ -2,27 +2,27 @@
     "schemaVersion":  1,
     "windows":  {
                     "version":  "0.1.0",
-                    "build":  7,
-                    "minimumMultiplayerBuild":  7,
+                    "build":  8,
+                    "minimumMultiplayerBuild":  8,
                     "available":  true,
-                    "url":  "https://github.com/hunlee690/hunlee690.github.io/releases/download/neoto-build-7/neoto-windows-7.zip",
-                    "sizeBytes":  57280635,
-                    "sha256":  "3ca936eeb806d7ce1f2d0655751f5e85872ee266177366fe5ae7bbb2ab92459f",
+                    "url":  "https://github.com/hunlee690/hunlee690.github.io/releases/download/neoto-build-8/neoto-windows-8.zip",
+                    "sizeBytes":  57284517,
+                    "sha256":  "ace4705110ba3800733c4c6158123c9d3a99d8efd1b1dab415339bf4ffb58a64",
                     "packageType":  "zip",
                     "executable":  "Neoto.exe"
                 },
     "android":  {
                     "version":  "0.1.0",
-                    "build":  7,
-                    "minimumMultiplayerBuild":  7,
+                    "build":  8,
+                    "minimumMultiplayerBuild":  8,
                     "available":  true,
-                    "url":  "https://github.com/hunlee690/hunlee690.github.io/releases/download/neoto-build-7/neoto-android-7.apk",
-                    "sizeBytes":  87328960,
-                    "sha256":  "396454e9ba7f3900324f5319a1ede5a2892c409e3429a18d1c0bda1c7841dd86",
+                    "url":  "https://github.com/hunlee690/hunlee690.github.io/releases/download/neoto-build-8/neoto-android-8.apk",
+                    "sizeBytes":  87342036,
+                    "sha256":  "d7cf656c9ee4f4b77894e864a66c801faabeb7a9d87166bb530c10efce2831fa",
                     "packageType":  "apk",
                     "executable":  ""
                 },
     "web":  {
-                "build":  7
+                "build":  8
             }
 }
